@@ -1,25 +1,25 @@
 def call(Map config = [:]) {
-    // Parámetros: abortPipeline (ejercicio 3) y lógica de ramas (ejercicio 4)
+    // Parámetros del ejercicio 3 [cite: 51, 59]
     boolean abortPipeline = config.get('abortPipeline', false)
-    String branchName = env.BRANCH_NAME ?: "develop" 
+    String branchName = env.BRANCH_NAME ?: "main"
 
     echo "--- Iniciando Análisis Estático de Código ---"
 
-    // Timeout de 5 minutos según requerimiento [cite: 50]
+    // Timeout de 5 minutos obligatorio 
     timeout(time: 5, unit: 'MINUTES') {
         script {
-            // Reemplazo de SonarQube por eco por ahora [cite: 52]
-            sh 'echo "Ejecución de las pruebas de calidad de código"'
+            // CAMBIO AQUÍ: Usamos 'bat' en lugar de 'sh' para Windows 
+            bat 'echo "Ejecución de las pruebas de calidad de código"'
 
-            // Heurística de aborto [cite: 70, 71, 72, 73, 74, 75]
+            // Lógica de aborto del ejercicio 4 [cite: 70, 71, 72, 73, 74, 75]
             if (abortPipeline == true) {
-                error "Pipeline abortado: El parámetro 'abortPipeline' es True."
+                error "Pipeline abortado: El parámetro 'abortPipeline' es True." [cite: 71]
             } else if (branchName == "master") {
-                error "Pipeline abortado: Fallo obligatorio en rama master."
+                error "Pipeline abortado: Fallo obligatorio en rama master." [cite: 73]
             } else if (branchName.startsWith("hotfix")) {
-                error "Pipeline abortado: Fallo obligatorio en rama hotfix."
+                error "Pipeline abortado: Fallo obligatorio en rama hotfix." [cite: 74]
             } else {
-                echo "Análisis superado para la rama ${branchName}."
+                echo "Análisis superado para la rama ${branchName}." [cite: 75]
             }
         }
     }
